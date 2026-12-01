@@ -96,13 +96,25 @@ def factorize(N, a, shots):
     return factorize(p, a, shots) + factorize(q, a, shots)
 
 
-N = int(input("Enter number: "))
-a = int(input("Enter base: "))
-shots = int(input("Enter shots: "))
 
-factors = sorted(factorize(N, a, shots))
+def main():
+    N = int(input("Enter number: "))
+    a = int(input("Enter base: "))
+    shots = int(input("Enter shots: "))
+
+    factors = sorted(factorize(N, a, shots))
+
+    print("\nSHOR'S ALGORITHM")
+    print("Input:", N)
+    print("Factors:", tuple(factors))
+    print("Prime Factorization:", " × ".join(map(str, factors)))
+
+
+if __name__ == "__main__":
+    main()
+
 
 print("\nSHOR'S ALGORITHM")
 print("Input:", N)
 print("Factors:", tuple(factors))
-print("Prime Factorization:", " × ".join(map(str, factors)))
+
